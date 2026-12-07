@@ -2,37 +2,34 @@
 name: Build UGVCL Smart Bill APK
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
 
-      - name: Create Android Project Files
-        run: |
-          flutter create \
-            --platforms=android \
-            --project-name=ugvcl_smart_bill \
-            --org=in.sadparmar \
-            /tmp/ugvcl_scaffold
-          cp -R /tmp/ugvcl_scaffold/android ./android
+      - name: Setup Android Project
+        run: flutter create --platforms=android --org=in.sadparmar .
 
-      - name: Get Dependencies
+      - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build Release APK
+      - name: Check Flutter Code
+        run: flutter analyze
+
+      - name: Build Android APK
         run: flutter build apk --release
 
       - name: Upload APK
