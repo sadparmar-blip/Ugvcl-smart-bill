@@ -1,0 +1,222 @@
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const UGVCLApp());
+}
+
+class UGVCLApp extends StatelessWidget {
+  const UGVCLApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'UGVCL Smart Bill',
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF101010),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFD4AF37),
+          brightness: Brightness.dark,
+        ),
+        useMaterial3: true,
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController consumerController =
+      TextEditingController();
+
+  void checkBill() {
+    String number = consumerController.text.trim();
+
+    if (number.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('કૃપા કરીને Consumer Number નાખો'),
+        ),
+      );
+      return;
+    }
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFF222222),
+        title: const Text('UGVCL Smart Bill'),
+        content: const Text(
+          'તમારો Consumer Number નોંધાયો છે. '
+          'હવે અધિકૃત UGVCL Bill Website નું '
+          'સુરક્ષિત ઇન્ટિગ્રેશન આગળના તબક્કામાં થશે.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    consumerController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF191919),
+        title: const Text(
+          'UGVCL SMART BILL',
+          style: TextStyle(
+            color: Color(0xFFD4AF37),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: true,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 25),
+
+            const Icon(
+              Icons.electric_bolt,
+              size: 75,
+              color: Color(0xFFD4AF37),
+            ),
+
+            const SizedBox(height: 15),
+
+            const Text(
+              'તમારું વીજળી બિલ જુઓ',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFFD4AF37),
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            const Text(
+              'UGVCL Consumer Bill & Payment',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white70),
+            ),
+
+            const SizedBox(height: 35),
+
+            const Text(
+              'Consumer Number દાખલ કરો',
+              style: TextStyle(fontSize: 16),
+            ),
+
+            const SizedBox(height: 12),
+
+            TextField(
+              controller: consumerController,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                hintText: 'Enter Consumer Number',
+                prefixIcon: const Icon(Icons.person),
+                filled: true,
+                fillColor: const Color(0xFF222222),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 22),
+
+            ElevatedButton.icon(
+              onPressed: checkBill,
+              icon: const Icon(Icons.receipt_long),
+              label: const Text('VIEW MY BILL'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFD4AF37),
+                foregroundColor: Colors.black,
+                padding: const EdgeInsets.symmetric(vertical: 17),
+                textStyle: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            featureCard(
+              Icons.receipt,
+              'Electricity Bill',
+              'તમારું વીજળી બિલ જુઓ',
+            ),
+
+            featureCard(
+              Icons.qr_code_2,
+              'QR Code Payment',
+              'સુરક્ષિત QR Payment',
+            ),
+
+            featureCard(
+              Icons.history,
+              'Bill History',
+              'જૂનાં બિલની વિગતો',
+            ),
+
+            const SizedBox(height: 30),
+
+            const Text(
+              'Independent Consumer Utility App',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white54,
+                fontSize: 12,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget featureCard(
+    IconData icon,
+    String title,
+    String subtitle,
+  ) {
+    return Card(
+      color: const Color(0xFF202020),
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        leading: Icon(
+          icon,
+          color: const Color(0xFFD4AF37),
+          size: 30,
+        ),
+        title: Text(title),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+      ),
+    );
+  }
+}
